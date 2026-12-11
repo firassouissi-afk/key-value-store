@@ -26,6 +26,8 @@ python main.py get theme
 python main.py compact
 ```
 
+The value argument to `set` must be valid JSON (`"text"`, `42`, `true`, or an object). Pass `--file PATH` before the command to select another store.
+
 ## How it works
 
 Every mutation is appended and fsynced to a JSON-lines WAL. Startup replays records after loading a snapshot; compaction atomically writes the current snapshot and clears the WAL.
@@ -33,8 +35,10 @@ Every mutation is appended and fsynced to a JSON-lines WAL. Startup replays reco
 ## Project structure
 
 ```text
-main.py
-tests/
+20-key-value-store/
+├── main.py
+└── tests/
+    └── test_store.py
 ```
 
 ## Running the tests
